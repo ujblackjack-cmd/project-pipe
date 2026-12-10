@@ -1,0 +1,34 @@
+spring:
+  application:
+    name: media-ingest-pipeline
+
+  datasource:
+    url: jdbc:mysql://localhost:3306/media_pipeline?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=Asia/Seoul&characterEncoding=UTF-8
+    username: media_user
+    password: media_password
+    driver-class-name: com.mysql.cj.jdbc.Driver
+
+  jpa:
+    hibernate:
+      ddl-auto: update
+    properties:
+      hibernate:
+        format_sql: true
+        default_batch_fetch_size: 100
+    show-sql: true
+
+  servlet:
+    multipart:
+      max-file-size: 200MB
+      max-request-size: 210MB
+
+  rabbitmq:
+    host: localhost
+    port: 5672
+    username: guest
+    password: guest
+
+media:
+  storage:
+    original-dir: ./storage/original
+    transcoded-dir: ./storage/transcoded
