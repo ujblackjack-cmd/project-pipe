@@ -8,8 +8,8 @@ services:
     environment:
       MYSQL_ROOT_PASSWORD: rootpassword
       MYSQL_DATABASE: media_pipeline
-      MYSQL_USER: media_user
-      MYSQL_PASSWORD: media_password
+      MYSQL_USER: root
+      MYSQL_PASSWORD: js030812
       TZ: Asia/Seoul
     ports:
       - "3306:3306"

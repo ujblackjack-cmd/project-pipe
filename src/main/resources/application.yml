@@ -4,8 +4,8 @@ spring:
 
   datasource:
     url: jdbc:mysql://localhost:3306/media_pipeline?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=Asia/Seoul&characterEncoding=UTF-8
-    username: media_user
-    password: media_password
+    username: root
+    password: js030812
     driver-class-name: com.mysql.cj.jdbc.Driver
 
   jpa:

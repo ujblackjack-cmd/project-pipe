@@ -17,17 +17,18 @@ public record MediaAssetResponse(
         LocalDateTime createdAt,
         LocalDateTime updatedAt
 ) {
-    public static MediaAssetResponse from(MediaAsset mediaAsset) {
+    public static MediaAssetResponse from(MediaAsset asset) {
         return new MediaAssetResponse(
-                mediaAsset.getId(),
-                mediaAsset.getTitle(),
-                mediaAsset.getArtist(),
-                mediaAsset.getOriginalFilename(),
-                mediaAsset.getMimeType(),
-                mediaAsset.getFileSizeBytes(),
-                mediaAsset.getDurationSec(),
-                mediaAsset.getStatus(),
-                mediaAsset.getCreated()
+                asset.getId(),
+                asset.getTitle(),
+                asset.getArtist(),
+                asset.getOriginalFilename(),
+                asset.getMimeType(),
+                asset.getFileSizeBytes(),
+                asset.getDurationSec(),
+                asset.getStatus(),
+                asset.getCreatedAt(),
+                asset.getUpdatedAt()
         );
     }
 }

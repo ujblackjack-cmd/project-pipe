@@ -1,10 +1,12 @@
-package com.example.media.repository;
+package com.example.mediapipeline.media.repository;
 
-import com.example.media.domain.MediaAsset;
-import com.example.media.domain.MediaStatus;
+import com.example.mediapipeline.media.domain.MediaAsset;
+import com.example.mediapipeline.media.domain.MediaStatus;
 import org.springframework.data.jpa.repository.JpaRepository;
 
-public interface MediaAssetRepository extends JpaRepository<MediaAsset, Long>{
-    List<MediaAsset> findAllByStatusOrderByCreatedDesc(MediaStatus status);
-    List<MediaAsset> findALlByOrderByCreatedDesc(List<MediaStatus> statuses);
+import java.util.List;
+
+public interface MediaAssetRepository extends JpaRepository<MediaAsset, Long> {
+    List<MediaAsset> findAllByStatusOrderByCreatedAtDesc(MediaStatus status);
+    List<MediaAsset> findAllByOrderByCreatedAtDesc();
 }

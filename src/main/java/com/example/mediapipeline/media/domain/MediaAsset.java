@@ -1,7 +1,9 @@
-packaage com.example.mediapipeline.media.domain;
+package com.example.mediapipeline.media.domain;
 
-import jakarta.persistance.*;
+import jakarta.persistence.*;
 import lombok.*;
+
+import java.time.LocalDateTime;
 
 @Entity
 @Table(name = "media_assets")
@@ -10,6 +12,7 @@ import lombok.*;
 @AllArgsConstructor
 @Builder
 public class MediaAsset {
+
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
@@ -20,22 +23,22 @@ public class MediaAsset {
     @Column(nullable = false)
     private String artist;
 
-    @Column(name = "original_file_name", nullable = false)
-    private String originalFileName;
+    @Column(name = "original_filename", nullable = false)
+    private String originalFilename;
 
-    @Column(name = "storage_key", nullable = false,length = 500)
+    @Column(name = "storage_key", nullable = false, length = 500)
     private String storageKey;
 
-    @Column(name = "mime_type", nullable = false, length=100)
+    @Column(name = "mime_type", nullable = false, length = 100)
     private String mimeType;
 
     @Column(name = "file_size_bytes", nullable = false)
     private Long fileSizeBytes;
 
-    @Column(name = "duratin_sec")
+    @Column(name = "duration_sec")
     private Double durationSec;
 
-    @Enumarated(EnumType.STRING)
+    @Enumerated(EnumType.STRING)
     @Column(nullable = false, length = 30)
     private MediaStatus status;
 
@@ -50,7 +53,7 @@ public class MediaAsset {
         LocalDateTime now = LocalDateTime.now();
         this.createdAt = now;
         this.updatedAt = now;
-        if(this.status == null) {
+        if (this.status == null) {
             this.status = MediaStatus.UPLOADED;
         }
     }
@@ -60,13 +63,13 @@ public class MediaAsset {
         this.updatedAt = LocalDateTime.now();
     }
 
-    public void markTranscoded() {
-        this.status = MediaStatus.TRANSCODED;
+    public void markTranscoding() {
+        this.status = MediaStatus.TRANSCODING;
     }
 
-    public void markReady(Doule durationSec) {
+    public void markReady(Double durationSec) {
         this.status = MediaStatus.READY;
-        if (duratinSec != null) {
+        if (durationSec != null) {
             this.durationSec = durationSec;
         }
     }
@@ -74,5 +77,4 @@ public class MediaAsset {
     public void markFailed() {
         this.status = MediaStatus.FAILED;
     }
-
 }
