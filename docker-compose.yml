@@ -6,10 +6,8 @@ services:
     container_name: media-mysql
     restart: unless-stopped
     environment:
-      MYSQL_ROOT_PASSWORD: rootpassword
+      MYSQL_ROOT_PASSWORD: js030812
       MYSQL_DATABASE: media_pipeline
-      MYSQL_USER: root
-      MYSQL_PASSWORD: js030812
       TZ: Asia/Seoul
     ports:
       - "3306:3306"
