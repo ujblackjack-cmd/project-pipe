@@ -1,13 +1,18 @@
 package com.example.mediapipeline.media.service;
 
 import com.example.mediapipeline.global.config.MediaStorageProperties;
+import com.example.mediapipeline.global.config.RabbitMqConfig;
 import com.example.mediapipeline.media.domain.MediaAsset;
 import com.example.mediapipeline.media.domain.MediaStatus;
 import com.example.mediapipeline.media.dto.MediaAssetResponse;
+import com.example.mediapipeline.media.event.MediaTranscodeRequestedEvent;
 import com.example.mediapipeline.media.repository.MediaAssetRepository;
 import lombok.RequiredArgsConstructor;
+import org.springframework.amqp.rabbit.core.RabbitTemplate;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
+import org.springframework.transaction.support.TransactionSynchronization;
+import org.springframework.transaction.support.TransactionSynchronizationManager;
 import org.springframework.util.StringUtils;
 import org.springframework.web.multipart.MultipartFile;
 
@@ -26,6 +31,7 @@ public class MediaIngestService {
 
     private final MediaAssetRepository mediaAssetRepository;
     private final MediaStorageProperties storageProperties;
+    private final RabbitTemplate rabbitTemplate;
 
     @Transactional
     public MediaAssetResponse ingest(String title, String artist, MultipartFile file) {
@@ -66,9 +72,33 @@ public class MediaIngestService {
                 .build();
 
         MediaAsset saved = mediaAssetRepository.save(asset);
+        publishTranscodeRequestedAfterCommit(saved.getId(), saved.getStorageKey());
+        
         return MediaAssetResponse.from(saved);
     }
 
+    private void publishTranscodeRequestedAfterCommit(Long assetId, String storageKey) {
+        MediaTranscodeRequestedEvent event = new MediaTranscodeRequestedEvent(assetId, storageKey);
+        if (TransactionSynchronizationManager.isSynchronizationActive()) {
+            TransactionSynchronizationManager.registerSynchronization(new TransactionSynchronization() {
+                @Override
+                public void afterCommit() {
+                    rabbitTemplate.convertAndSend(
+                            RabbitMqConfig.MEDIA_EXCHANGE,
+                            RabbitMqConfig.TRANSCODE_ROUTING_KEY,
+                            event
+                    );
+                }
+            });
+        } else {
+            rabbitTemplate.convertAndSend(
+                    RabbitMqConfig.MEDIA_EXCHANGE,
+                    RabbitMqConfig.TRANSCODE_ROUTING_KEY,
+                    event
+            );
+        }
+    }
+    
     public List<MediaAssetResponse> getAssets(MediaStatus status) {
         List<MediaAsset> assets = (status != null)
                 ? mediaAssetRepository.findAllByStatusOrderByCreatedAtDesc(status)
