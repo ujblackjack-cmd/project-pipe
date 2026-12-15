@@ -32,3 +32,8 @@ media:
   storage:
     original-dir: ./storage/original
     transcoded-dir: ./storage/transcoded
+  transcode:
+    ffmpeg-path: ffmpeg
+    ffprobe-path: ffprobe
+    audio-bitrate: 192k
+    timeout-seconds: 120
