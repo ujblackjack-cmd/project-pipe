@@ -39,6 +39,14 @@ public class MediaIngestService {
             throw new IllegalArgumentException("업로드할 미디어 파일이 비어 있습니다.");
         }
 
+        if (title == null || title.isBlank() || artist == null || artist.isBlank()) {
+        throw new IllegalArgumentException("제목과 아티스트명은 필수입니다.");
+        }
+
+        if (file == null || file.isEmpty()) {
+        throw new IllegalArgumentException("업로드할 미디어 파일이 비어 있습니다.");
+        }
+        
         String originalFilename = StringUtils.cleanPath(
                 file.getOriginalFilename() != null ? file.getOriginalFilename() : "unknown"
         );
@@ -51,7 +59,6 @@ public class MediaIngestService {
         String storedFilename = UUID.randomUUID() + extension;
         Path targetDir = Paths.get(storageProperties.originalDir()).toAbsolutePath().normalize();
         Path targetFile = targetDir.resolve(storedFilename);
-
         try {
             Files.createDirectories(targetDir);
             Files.copy(file.getInputStream(), targetFile, StandardCopyOption.REPLACE_EXISTING);
