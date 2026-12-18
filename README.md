@@ -42,3 +42,8 @@ Java 21, Spring Boot 3.4.1, RabbitMQ, FFmpeg/FFprobe를 활용한 비동기 미�
 
 ```bash
 ./gradlew bootRun
+
+## Docker Compose로 실행
+
+```bash
+docker compose up -d
