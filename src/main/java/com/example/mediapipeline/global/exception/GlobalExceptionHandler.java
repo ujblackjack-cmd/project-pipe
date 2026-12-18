@@ -15,7 +15,7 @@ import java.util.Map;
 public class GlobalExceptionHandler {
 
     @ExceptionHandler(IllegalArgumentException.class)
-    public ResponseEntity> handleBadRequest(IllegalArgumentException ex) {
+    public ResponseEntity <Map<String,Object>> handleBadRequest(IllegalArgumentException ex) {
         HttpStatus status = ex.getMessage() != null && ex.getMessage().contains("존재하지 않는")
                 ? HttpStatus.NOT_FOUND
                 : HttpStatus.BAD_REQUEST;
@@ -33,7 +33,7 @@ public class GlobalExceptionHandler {
             MethodArgumentNotValidException.class,
             MethodArgumentTypeMismatchException.class
     })
-    public ResponseEntity> handleValidation(Exception ex) {
+    public ResponseEntity <Map<String,Object>> handleValidation(Exception ex) {
         return ResponseEntity.badRequest().body(Map.of(
                 "status", 400,
                 "error", "Bad Request",
